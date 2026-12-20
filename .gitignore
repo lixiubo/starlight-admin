@@ -1,0 +1,31 @@
+# ---- 构建产物 ----
+target/
+*.jar
+*.war
+*.class
+
+# ---- 凭据 / 密钥（绝对不能入库）----
+src/main/resources/serviceAccountKey*.json
+src/main/resources/application-dev.yml
+src/main/resources/application-prod.yml
+*.pem
+*.key
+*.p12
+.env
+.env.*
+
+# ---- IDE ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+# ---- 日志与临时文件 ----
+logs/
+*.log
+*.tmp
+*.bak

@@ -1,0 +1,26 @@
+2026-10-26 16:05:09.714 INFO  [main] [] com.starlight.admin.StarlightAdminApplication - Starting StarlightAdminApplication using Java 1.8.0_212 on JT-GYL-李秀波 with PID 4488 (D:\work\workspace\game\starlight-admin\target\classes started by hp in D:\work\workspace\game\starlight-admin)
+2026-10-26 16:05:09.714 INFO  [background-preinit] [] org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.2.5.Final
+2026-10-26 16:05:09.717 DEBUG [main] [] com.starlight.admin.StarlightAdminApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-10-26 16:05:09.717 INFO  [main] [] com.starlight.admin.StarlightAdminApplication - The following 1 profile is active: "dev"
+2026-10-26 16:05:11.257 INFO  [main] [] o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-10-26 16:05:11.266 INFO  [main] [] org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-10-26 16:05:11.268 INFO  [main] [] org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-10-26 16:05:11.268 INFO  [main] [] org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-10-26 16:05:11.448 INFO  [main] [] o.a.c.c.C.[.[localhost].[/starlight-admin] - Initializing Spring embedded WebApplicationContext
+2026-10-26 16:05:11.448 INFO  [main] [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1662 ms
+2026-10-26 16:05:12.396 INFO  [main] [] com.starlight.admin.config.FirebaseConfig - Firebase initialized successfully
+2026-10-26 16:05:12.809 INFO  [main] [] o.s.b.actuate.endpoint.web.EndpointLinksResolver - Exposing 3 endpoint(s) beneath base path '/actuator'
+2026-10-26 16:05:12.837 INFO  [main] [] org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-10-26 16:05:12.855 INFO  [main] [] o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path '/starlight-admin'
+2026-10-26 16:05:12.868 INFO  [main] [] com.starlight.admin.StarlightAdminApplication - Started StarlightAdminApplication in 3.905 seconds (JVM running for 5.442)
+2026-10-26 16:05:12.877 INFO  [main] [] com.starlight.admin.common.config.StartupLogger - ================================================================
+2026-10-26 16:05:12.877 INFO  [main] [] com.starlight.admin.common.config.StartupLogger - starlight-admin started successfully
+2026-10-26 16:05:12.877 INFO  [main] [] com.starlight.admin.common.config.StartupLogger - profiles=dev, port=8080, contextPath=/starlight-admin
+2026-10-26 16:05:12.877 INFO  [main] [] com.starlight.admin.common.config.StartupLogger - java=1.8.0_212, os=Windows 10 amd64, pid=4488@JT-GYL-李秀波
+2026-10-26 16:05:12.878 INFO  [main] [] com.starlight.admin.common.config.StartupLogger - logDir=D:\work\workspace\game\starlight-admin\logs, writable=true
+2026-10-26 16:05:12.878 INFO  [main] [] com.starlight.admin.common.config.StartupLogger - ================================================================
+2026-10-26 16:05:13.402 INFO  [RMI TCP Connection(3)-10.0.211.47] [] o.a.c.c.C.[.[localhost].[/starlight-admin] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-10-26 16:05:13.402 INFO  [RMI TCP Connection(3)-10.0.211.47] [] o.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-10-26 16:05:13.402 INFO  [RMI TCP Connection(1)-10.0.211.47] [] com.zaxxer.hikari.HikariDataSource - StarlightHikariCP - Starting...
+2026-10-26 16:05:13.402 INFO  [RMI TCP Connection(3)-10.0.211.47] [] o.springframework.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-10-26 16:05:13.591 INFO  [RMI TCP Connection(1)-10.0.211.47] [] com.zaxxer.hikari.HikariDataSource - StarlightHikariCP - Start completed.

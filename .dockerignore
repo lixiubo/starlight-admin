@@ -1,0 +1,27 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IDE ###
+.idea
+*.iws
+*.iml
+*.ipr
+.vscode/
+.classpath
+.project
+.settings
+.factorypath
+
+### OS ###
+.DS_Store
+
+### Logs ###
+logs/
+*.log
+*.gz
+
+### Firebase 密钥不要打进镜像 ###
+src/main/resources/serviceAccountKey.json
+config/

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.starlight.admin.mapper.FcmPushConfigMapper">
+    <resultMap id="BaseResultMap" type="com.starlight.admin.entity.FcmPushConfig">
+        <id column="id" property="id"/>
+        <result column="app_name" property="appName"/>
+        <result column="package_name" property="packageName"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="big_image_url" property="bigImageUrl"/>
+        <result column="small_image_url" property="smallImageUrl"/>
+        <result column="status" property="status"/>
+        <result column="create_by" property="createBy"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO fcm_push_config(app_name,package_name,title,description,big_image_url,small_image_url,status,create_by,update_by,is_deleted)
+        VALUES(#{appName},#{packageName},#{title},#{description},#{bigImageUrl},#{smallImageUrl},#{status},#{createBy},#{updateBy},0)
+    </insert>
+
+    <update id="updateById">
+        UPDATE fcm_push_config
+        SET app_name=#{appName},package_name=#{packageName},title=#{title},description=#{description},
+            big_image_url=#{bigImageUrl},small_image_url=#{smallImageUrl},status=#{status},update_by=#{updateBy},update_time=NOW()
+        WHERE id=#{id} AND is_deleted=0
+    </update>
+
+    <update id="deleteById">
+        UPDATE fcm_push_config
+        SET is_deleted = 1,update_time=NOW()
+        WHERE id=#{id} AND is_deleted=0
+    </update>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM fcm_push_config WHERE id=#{id} AND is_deleted=0
+    </select>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT * FROM fcm_push_config
+        <where>
+            is_deleted=0
+            <if test="config.appName != null and config.appName != ''">AND app_name LIKE CONCAT('%',#{config.appName},'%')</if>
+            <if test="config.packageName != null and config.packageName != ''">AND package_name LIKE CONCAT('%',#{config.packageName},'%')</if>
+            <if test="config.status != null">AND status=#{config.status}</if>
+        </where>
+        ORDER BY create_time DESC
+        LIMIT #{offset},#{pageSize}
+    </select>
+    <select id="countPage">
+        SELECT COUNT(1) FROM fcm_push_config
+        <where>
+            is_deleted=0
+            <if test="config.appName != null and config.appName != ''">AND app_name LIKE CONCAT('%',#{config.appName},'%')</if>
+            <if test="config.packageName != null and config.packageName != ''">AND package_name LIKE CONCAT('%',#{config.packageName},'%')</if>
+            <if test="config.status != null">AND status=#{config.status}</if>
+        </where>
+    </select>
+
+    <select id="selectEffectiveConfigByTime" resultMap="BaseResultMap">
+        SELECT DISTINCT c.*
+        FROM fcm_push_config c
+                 INNER JOIN fcm_push_config_time t ON c.id = t.config_id
+        WHERE c.is_deleted=0 AND c.status=1 AND t.is_deleted=0 AND t.push_time=#{hhmm}
+    </select>
+</mapper>

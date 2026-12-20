@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <contextName>starlight-admin</contextName>
+
+    <!--
+      日志目录优先级：
+        1. 环境变量 LOG_DIR（ECS / Docker 推荐显式指定，例如/data/starlight/logs）
+        2. 未设置时使用进程工作目录下的 ./logs
+      Dockerfile 中已设置 ENV LOG_DIR=/data/starlight/logs。
+    -->
+    <property name="LOG_PATH" value="/app/logs"/>
+
+    <!-- 业务日志格式：时间 级别 [线程] [traceId] Logger - 消息；时间口径固定 UTC+0 -->
+    <property name="LOG_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS, UTC} %-5level [%thread] [%X{traceId:-}] %logger{48} - %msg%n"/>
+    <!-- 访问日志格式：时间 [线程] [traceId] 消息；时间口径固定 UTC+0 -->
+    <property name="ACCESS_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS, UTC} [%thread] [%X{traceId:-}] %msg%n"/>
+
+    <property name="MAX_HISTORY" value="15"/>
+    <property name="MAX_FILE_SIZE" value="100MB"/>
+    <property name="TOTAL_SIZE_CAP" value="2GB"/>
+
+    <!-- logback 自身出错时打到 stderr，目录不可写等问题能第一时间看到 -->
+    <statusListener class="ch.qos.logback.core.status.OnErrorConsoleStatusListener"/>
+
+    <!-- ========== 控制台：所有环境都输出 ==========
+         保证 docker logs / docker compose logs / nohup.out / systemd journal 一定能看到日志 -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ========== 全量日志文件 ========== -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/app.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/app-%d{yyyy-MM-dd, UTC}.%i.log.gz</fileNamePattern>
+            <maxFileSize>${MAX_FILE_SIZE}</maxFileSize>
+            <maxHistory>${MAX_HISTORY}</maxHistory>
+            <totalSizeCap>${TOTAL_SIZE_CAP}</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ========== ERROR 日志单独文件，方便告警采集 ========== -->
+    <appender name="ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/error.log</file>
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>ERROR</level>
+        </filter>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/error-%d{yyyy-MM-dd, UTC}.%i.log.gz</fileNamePattern>
+            <maxFileSize>${MAX_FILE_SIZE}</maxFileSize>
+            <maxHistory>${MAX_HISTORY}</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ========== HTTP 访问日志单独文件 ========== -->
+    <appender name="ACCESS_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/access.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/access-%d{yyyy-MM-dd, UTC}.%i.log.gz</fileNamePattern>
+            <maxFileSize>${MAX_FILE_SIZE}</maxFileSize>
+            <maxHistory>${MAX_HISTORY}</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${ACCESS_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- 访问日志 Logger：写 access.log，同时通过 additivity 汇总到 app.log / 控制台 -->
+    <logger name="ACCESS" level="INFO" additivity="true">
+        <appender-ref ref="ACCESS_FILE"/>
+    </logger>
+
+    <!-- ========== 根 Logger：控制台 + 文件始终生效 ========== -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+        <appender-ref ref="ERROR_FILE"/>
+    </root>
+
+    <!-- 业务包级别 -->
+    <logger name="com.starlight" level="INFO"/>
+
+    <!-- 按环境调整级别：开发开 SQL，生产保持 INFO -->
+    <springProfile name="dev">
+        <logger name="com.starlight" level="DEBUG"/>
+        <logger name="com.starlight.admin.mapper" level="DEBUG"/>
+    </springProfile>
+    <springProfile name="prod">
+        <logger name="com.starlight" level="INFO"/>
+        <logger name="com.starlight.admin.mapper" level="INFO"/>
+    </springProfile>
+
+    <!-- 第三方 SDK 降噪 -->
+    <logger name="com.google.firebase" level="WARN"/>
+    <logger name="com.aliyun.oss" level="WARN"/>
+    <logger name="org.mybatis" level="WARN"/>
+</configuration>

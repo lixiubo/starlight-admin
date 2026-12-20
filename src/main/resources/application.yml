@@ -1,0 +1,62 @@
+server:
+  port: 8080
+  # 优雅停机：docker stop / 发布重启时先处理完在途请求并 flush 日志
+  shutdown: graceful
+  servlet:
+    context-path: /starlight-admin
+
+spring:
+  application:
+    name: starlight-admin
+  profiles:
+    # 可通过环境变量 SPRING_PROFILES_ACTIVE 覆盖，例如 ECS/Docker 上设为 prod
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+
+  jackson:
+    # 全局时间口径：UTC+0
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: UTC
+    default-property-inclusion: non_null
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+# Firebase
+firebase:
+  # 默认项目的服务账号密钥路径，多项目下仍作为 default 使用
+  service-account: ${FIREBASE_SERVICE_ACCOUNT:/app/config/serviceAccountKey.json}
+
+# Firebase 多项目密钥加密
+fcm:
+  secret:
+    # 32 字节主密钥的 Base64，只放环境变量，不进代码库、不进数据库
+    # 生成：openssl rand -base64 32
+    master-key: ${FCM_SECRET_MASTER_KEY:}
+
+# MyBatis
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.starlight.admin.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# 日志（完整 appender 配置见 logback-spring.xml；日志目录由环境变量 LOG_DIR 控制，未设置时写 ./logs）
+logging:
+  level:
+    root: info
+    com.starlight: info

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+                "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.starlight.admin.mapper.OssImageMapper">
+
+    <resultMap id="BaseResultMap" type="com.starlight.admin.entity.OssImage">
+        <id column="id" property="id"/>
+        <result column="image_name" property="imageName"/>
+        <result column="image_type" property="imageType"/>
+        <result column="oss_key" property="ossKey"/>
+        <result column="oss_url" property="ossUrl"/>
+        <result column="width" property="width"/>
+        <result column="height" property="height"/>
+        <result column="file_size" property="fileSize"/>
+        <result column="upload_by" property="uploadBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO oss_image
+        (image_name,image_type,oss_key,oss_url,width,height,file_size,upload_by)
+        VALUES
+        (#{imageName},#{imageType},#{ossKey},#{ossUrl},#{width},#{height},#{fileSize},#{uploadBy})
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM oss_image WHERE id = #{id} AND is_deleted = 0
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT * FROM oss_image WHERE is_deleted = 0
+        ORDER BY create_time DESC
+    </select>
+
+    <update id="logicDeleteById">
+        UPDATE oss_image SET is_deleted = 1 WHERE id = #{id}
+    </update>
+
+</mapper>

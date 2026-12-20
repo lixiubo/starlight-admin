@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.starlight.admin.mapper.FcmPushConfigTimeMapper">
+    <insert id="batchInsert">
+        INSERT INTO fcm_push_config_time(config_id,push_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.configId},#{item.pushTime})
+        </foreach>
+    </insert>
+    <delete id="deleteByConfigId">
+        delete from fcm_push_config_time WHERE config_id=#{configId}
+    </delete>
+    <select id="selectByConfigId">
+        SELECT * FROM fcm_push_config_time WHERE config_id=#{configId} AND is_deleted=0
+    </select>
+    <update id="logicDeleteByConfigId">
+        UPDATE fcm_push_config_time
+        SET is_deleted = 1
+        WHERE config_id=#{configId} AND is_deleted=0
+    </update>
+</mapper>

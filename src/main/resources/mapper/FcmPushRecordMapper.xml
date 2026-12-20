@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.starlight.admin.mapper.FcmPushRecordMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO fcm_push_record(config_id,package_name,country_code,topic,push_time_point,push_payload,fcm_message_id,push_result,error_msg,retry_count,execute_time)
+        VALUES(#{configId},#{packageName},#{countryCode},#{topic},#{pushTimePoint},#{pushPayload},#{fcmMessageId},#{pushResult},#{errorMsg},#{retryCount},#{executeTime})
+    </insert>
+
+    <select id="selectPage" resultType="com.starlight.admin.entity.FcmPushRecord">
+        SELECT * FROM fcm_push_record
+        <where>
+            is_deleted = 0
+            <if test="query.configId != null">AND config_id = #{query.configId}</if>
+            <if test="query.packageName != null and query.packageName != ''">AND package_name LIKE CONCAT('%',#{query.packageName},'%')</if>
+            <if test="query.countryCode != null and query.countryCode != ''">AND country_code = #{query.countryCode}</if>
+            <if test="query.topic != null and query.topic != ''">AND topic LIKE CONCAT('%',#{query.topic},'%')</if>
+            <if test="query.pushResult != null">AND push_result = #{query.pushResult}</if>
+            <if test="query.startTime != null">AND execute_time &gt;= #{query.startTime}</if>
+            <if test="query.endTime != null">AND execute_time &lt;= #{query.endTime}</if>
+        </where>
+        ORDER BY execute_time DESC
+        LIMIT #{offset},#{pageSize}
+    </select>
+    <select id="countPage">
+        SELECT COUNT(1) FROM fcm_push_record
+        <where>
+            is_deleted = 0
+            <if test="query.configId != null">AND config_id = #{query.configId}</if>
+            <if test="query.packageName != null and query.packageName != ''">AND package_name LIKE CONCAT('%',#{query.packageName},'%')</if>
+            <if test="query.countryCode != null and query.countryCode != ''">AND country_code = #{query.countryCode}</if>
+            <if test="query.topic != null and query.topic != ''">AND topic LIKE CONCAT('%',#{query.topic},'%')</if>
+            <if test="query.pushResult != null">AND push_result = #{query.pushResult}</if>
+            <if test="query.startTime != null">AND execute_time &gt;= #{query.startTime}</if>
+            <if test="query.endTime != null">AND execute_time &lt;= #{query.endTime}</if>
+        </where>
+    </select>
+
+</mapper>
